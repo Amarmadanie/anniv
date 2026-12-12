@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amar & Fani, 1 Tahun</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffe3ec;--paper:#fffafb;--pink:#e8548a;--deep:#8f2650;--soft:#ffbdd2;--leaf:#6fa57a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Quicksand,system-ui,sans-serif;color:var(--deep);min-height:100vh;overflow-x:hidden;text-align:center;line-height:1.7;
+background:var(--bg) radial-gradient(#fff 2px,transparent 2.5px) 0 0/28px 28px}
+h1,h2,.hand{font-family:Caveat,cursive;line-height:1.2}
+h1{font-size:3rem}h2{font-size:2.4rem}
+section{display:none;max-width:720px;margin:auto;padding:32px 18px 60px}
+section.on{display:block;animation:in .8s ease}
+@keyframes in{from{opacity:0;transform:scale(.94)}}
+button{font:700 1rem Quicksand,sans-serif;border:0;border-radius:99px;padding:12px 26px;background:var(--pink);color:#fff;cursor:pointer;box-shadow:0 4px 0 var(--deep);margin-top:16px}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--deep)}
+button:disabled{opacity:.35;cursor:default}
+.card{background:var(--paper);border:3px dashed var(--soft);border-radius:24px;padding:26px 20px;margin-top:20px}
+#lock .card{max-width:360px;margin:12vh auto 0}
+input{font:700 1.8rem Quicksand;width:180px;text-align:center;letter-spacing:8px;border:3px solid var(--soft);border-radius:16px;padding:8px;margin-top:12px;color:var(--deep)}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.beat{font-size:4rem;display:inline-block;animation:beat 1.2s infinite}
+@keyframes beat{15%{transform:scale(1.2)}30%{transform:scale(1)}}
+#bouquet{position:relative;height:360px;max-width:340px;margin:10px auto}
+.stem{position:absolute;bottom:40px;left:50%;width:100px;height:260px;margin-left:-50px;transform-origin:50% 100%;transform:rotate(var(--r));animation:grow .9s cubic-bezier(.3,1.5,.5,1)}
+@keyframes grow{from{transform:rotate(0) scale(0)}}
+.wrap{position:absolute;bottom:0;left:50%;width:220px;height:170px;margin-left:-110px;background:linear-gradient(100deg,#ffb3cc 49%,#ff9dbd 50%);clip-path:polygon(0 0,50% 30%,100% 0,66% 100%,34% 100%);z-index:2}
+.bow{position:absolute;bottom:35px;left:0;right:0;font-size:3.6rem;z-index:3;display:none;animation:beat 1.2s infinite}
+.tied .bow{display:block}
+#picks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#picks button{margin:0;background:var(--paper);color:var(--deep);box-shadow:0 3px 0 var(--soft);padding:8px 14px;font-size:.9rem}
+#picks i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px}
+#msg{min-height:120px;font-size:1.6rem}
+#letter{text-align:left;font-size:1.55rem;background:var(--paper) repeating-linear-gradient(transparent 0 37px,#ffd3e1 37px 38px);line-height:38px}
+#letter p{margin-bottom:38px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:22px 14px;margin-top:24px}
+.pola{background:#fff;padding:9px 9px 6px;box-shadow:0 6px 16px #8f265033;transform:rotate(-3deg);position:relative;cursor:pointer;transition:transform .2s}
+.pola:nth-child(even){transform:rotate(3deg)}
+.pola:hover{transform:scale(1.05);z-index:2}
+.pola:before{content:"";position:absolute;top:-9px;left:32%;width:36%;height:18px;background:#ff9dbdaa}
+.pola:nth-child(3n):after{content:"🌸";position:absolute;right:-9px;bottom:24px;font-size:1.8rem}
+.ph{aspect-ratio:4/5;background:var(--bg);display:grid;place-items:center;font-size:.8rem;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.pola div.hand{font-size:1.25rem}
+#zoom{position:fixed;inset:0;background:#4a0f28ee;display:none;place-items:center;z-index:20;padding:16px}
+#zoom img{max-width:100%;max-height:90vh;border:10px solid #fff}
+.fall{position:fixed;top:-40px;pointer-events:none;z-index:10;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.fall{display:none}}
+#pop{position:fixed;inset:0;background:#4a0f28aa;display:none;place-items:center;z-index:15;padding:20px;overflow:auto}
+#pop .card{width:100%;max-width:340px;margin:0;animation:in .3s ease}
+#popText{font-size:1.8rem}
+#no{background:var(--paper);color:var(--deep)}
+#picks button.used{background:var(--soft)}
+#picks button.used:after{content:" ✓"}
+#garden{position:fixed;inset:0;z-index:-1;display:none;overflow:hidden;background:url("foto/toko.jpg") center/cover,radial-gradient(circle at 50% 20%,#fffaf7,#f4dcd9 60%,#d9b3b6)}
+body[data-page=flower] #garden{display:block}
+.arch{position:absolute;top:6%;left:50%;width:min(70vw,380px);height:52%;transform:translateX(-50%);border-radius:999px 999px 0 0;background:linear-gradient(160deg,#dff0f4,#fff6ef);border:10px solid #fffdfa;box-shadow:inset 0 0 30px #8f265033,0 10px 30px #8f265033}
+.lamp{position:absolute;top:0;left:12%;width:54px;height:80px;background:linear-gradient(#8a6a5c,#8a6a5c) 50% 0/2px 55px no-repeat}
+.lamp+.lamp{left:auto;right:12%}
+.lamp:after{content:"";position:absolute;bottom:0;width:54px;height:28px;border-radius:54px 54px 4px 4px;background:linear-gradient(90deg,#b98a72,#f3d2b8 45%,#a87a64);box-shadow:0 24px 50px 22px #ffdf9e99}
+.shelf{position:absolute;left:-4%;width:108%;top:34%;height:90px;display:flex;justify-content:space-between;align-items:flex-end;border-bottom:12px solid #b98563;box-shadow:0 12px 14px -6px #4a0f2855;transition:transform .3s}
+.shelf+.shelf{top:60%}
+.vase{width:22%;max-width:110px;display:flex;flex-direction:column;align-items:center}
+.vase svg{width:100%;margin-bottom:-4px;filter:drop-shadow(3px 6px 4px #4a0f2844)}
+.vase i{width:42%;height:36px;border-radius:8px 8px 16px 16px;background:linear-gradient(90deg,#c9a9ae,#fff 35%,#e9d3d6 60%,#b58f96)}
+.floor{position:absolute;bottom:0;left:-20%;width:140%;height:22%;background:repeating-linear-gradient(90deg,#c99b7c 0 58px,#b98a6c 58px 60px);transform:perspective(300px) rotateX(35deg);transform-origin:bottom}
+#flower h2,#flower>p{background:#fffafbdd;border-radius:16px;padding:4px 10px;margin-bottom:8px}
+#bouquet{perspective:800px;transition:transform .2s;border-radius:24px;transform-style:preserve-3d}
+#bouquet.over{background:#ffffff99;outline:3px dashed var(--pink)}
+.stem svg{filter:drop-shadow(5px 7px 4px #4a0f2855);overflow:visible}
+.wrap{background:linear-gradient(90deg,#e87da0,#ffc4d8 30%,#ffe0ea 48%,#ff9dbd 52%,#ffb8d0 75%,#d96a90)}
+#picks{background:linear-gradient(#c98f62,#9b6441);border-radius:18px;padding:12px;box-shadow:0 10px 0 #6e442b}
+#picks button{touch-action:none;display:flex;flex-direction:column;align-items:center;border-radius:14px;width:82px;padding:6px;cursor:grab;user-select:none}
+#picks svg,.ghost svg{filter:drop-shadow(3px 5px 3px #4a0f2855)}
+.ghost{position:fixed;z-index:30;pointer-events:none;transform:translate(-50%,-50%) rotate(-12deg)}
+#flower{padding-top:10px}
+#flower h2{font-size:1.8rem}
+#flower>p{font-size:.85rem}
+#msg{min-height:0;font-size:1.2rem;padding:4px;margin-top:22px}
+@media(max-height:900px){#bouquet{zoom:.72}}
+#picks{background:none;box-shadow:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:380px;margin:auto}
+#picks button{width:auto;background:none;box-shadow:none;padding:0;font-size:.8rem}
+#picks button:active{transform:none;box-shadow:none}
+#picks svg{width:70px;height:92px;margin-bottom:-6px}
+.pot{width:56px;height:36px;background:linear-gradient(90deg,#a9552f,#e59368 45%,#a9552f);clip-path:polygon(0 0,100% 0,82% 100%,18% 100%);border-top:8px solid #f0a77e}
+#picks b{background:#fffafbdd;border-radius:9px;padding:0 7px}
+#picks button.used{background:none}
+#picks button.used svg,#picks button.pulling svg{visibility:hidden}
+.ghost svg{width:120px;height:190px}
+#zoom{backdrop-filter:blur(8px)}
+#zoom figure{background:#fffafb;padding:12px;border-radius:14px;width:min(92vw,440px);max-height:94vh;overflow:auto;box-shadow:0 30px 60px #0008;animation:front .45s cubic-bezier(.3,1.4,.5,1)}
+@keyframes front{from{opacity:0;transform:perspective(700px) translateZ(-500px) rotateY(-25deg)}}
+#zoom img{display:block;margin:auto;max-height:62vh;border:0;border-radius:8px}
+#zoom b{display:block;font-size:2rem;margin-top:8px}
+</style>
+</head>
+<body>
+
+<div id="garden" aria-hidden="true"><div class="arch"></div><div class="lamp"></div><div class="lamp"></div><div class="shelf"></div><div class="shelf"></div><div class="floor"></div></div>
+
+<section id="lock" class="on">
+  <div class="card" id="box">
+    <div class="beat">💝</div>
+    <h2>Buat Fani</h2>
+    <input id="pw" type="password" inputmode="numeric" maxlength="4" aria-label="Password">
+    <br><button onclick="unlock()">Buka kadonya</button>
+    <p id="err" role="alert"></p>
+  </div>
+</section>
+
+<section id="flower">
+  <h2>Rangkai bunga kamu sendiri</h2>
+  <p>Tarik bunga dari potnya ke buket. Ketuk yang ✓ kalau mau dilepas 🌷</p>
+  <div id="bouquet"><div class="wrap"></div><div class="bow">🎀</div></div>
+  <div id="picks"></div>
+  <div class="card hand" id="msg" aria-live="polite">Buketnya masih kosong, ayo isi 🥺</div>
+  <button id="tie" disabled onclick="tie()">Ikat buketnya 🎀</button>
+</section>
+
+<section id="love">
+  <h1>Happy 1st anniversary, sayang 💕</h1>
+  <p><b>14 Desember</b></p>
+  <div class="card hand" id="letter">
+    <p>Sayangku Fani,</p>
+    <p>Makasi yaa sayang, selama 1 tahun ini kamu udah nemenin aku. Aku seneng banget bisa sampai sekarang sama kamu.</p>
+    <p>Banyak banget yang udah kita lewatin. Masalah, pertengkaran, ngambek-ngambekan, segala macem deh. Tapi ternyata kebahagiaan aku tetep ada di kamu.</p>
+    <p>Maaf ya kalau aku sering bikin kesel atau belum bisa ngertiin kamu. Aku masih belajar, dan aku mau belajarnya bareng kamu.</p>
+    <p>Semoga tahun depan, dan tahun-tahun setelahnya, kita masih saling pilih. I love you 🤍</p>
+    <p style="text-align:right">Dari yang sayang kamu,<br>Amar Madanie</p>
+  </div>
+  <h2 style="margin-top:44px">Kenangan kita berdua 📸</h2>
+  <div id="grid"></div>
+  <button onclick="rain(60)">Peluk virtual 🤗</button>
+</section>
+
+<div id="pop" role="dialog" aria-modal="true" aria-labelledby="popName">
+  <div class="card">
+    <div id="popArt"></div>
+    <h2 id="popName"></h2>
+    <p class="hand" id="popText"></p>
+    <button id="yes"></button> <button id="no"></button>
+  </div>
+</div>
+<div id="zoom" onclick="this.style.display='none'"><figure><img alt="Foto kita"><figcaption><b class="hand"></b><p></p><small>Ketuk di mana aja buat tutup</small></figcaption></figure></div>
+<audio id="music" src="musik.mp3" loop></audio>
+
+<script>
+// ===== BAGIAN YANG BOLEH KAMU UBAH =====
+const PASSWORD = "1234";
+// Tulisan di bawah foto. Urutannya sesuai foto/1, foto/2, dst. Boleh ditambah.
+const CAPTIONS = ["Awal cerita kita","Senyum favoritku","Jalan berdua","Si paling lucu","Kencan seru","Makan bareng","Momen random","Kamu cantik banget","Kita banget","Habis baikan hehe","Selalu kamu","Sampai nanti"];
+// Cerita tiap foto ("Foto ini tentang: ..."). Urutannya sama dengan CAPTIONS.
+const STORIES=[
+ "tulis cerita foto 1 di sini",
+ "tulis cerita foto 2 di sini",
+ "tulis cerita foto 3 di sini",
+ "tulis cerita foto 4 di sini",
+ "tulis cerita foto 5 di sini",
+ "tulis cerita foto 6 di sini",
+ "tulis cerita foto 7 di sini",
+ "tulis cerita foto 8 di sini",
+ "tulis cerita foto 9 di sini",
+ "tulis cerita foto 10 di sini",
+ "tulis cerita foto 11 di sini",
+ "tulis cerita foto 12 di sini"
+];
+// [nama bunga, warna, pesan]
+const FLOWERS = [
+ ["Mawar","#e63964","Aku sayang kamu, hari ini, besok, dan seterusnya."],
+ ["Anyelir","#ff7fab","Bunga ini namanya sama kayak kamu. Cantiknya juga."],
+ ["Tulip","#b86bd6","Makasi udah sabar ngadepin aku yang kadang nyebelin."],
+ ["Matahari","#ffc02e","Hari aku jadi terang tiap denger kamu ketawa."],
+ ["Sakura","#ffa9c6","Tiap momen sama kamu pengen aku simpen terus."],
+ ["Lavender","#8e7be0","Habis berantem pun, aku tetep maunya pulang ke kamu."],
+ ["Daisy","#ffffff","Yuk bareng terus, pelan-pelan, sampai lama banget."]
+];
+// =======================================
+
+const $ = id => document.getElementById(id);
+function show(id){document.body.dataset.page=id;document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));scrollTo(0,0)}
+function rain(n){
+  for(let i=0;i<n;i++){
+    const e=document.createElement("span");e.className="fall";
+    e.textContent=["🌸","💗","🌷","💕"][i%4];
+    e.style.cssText=`left:${Math.random()*95}vw;font-size:${16+Math.random()*22}px;animation-duration:${3+Math.random()*3}s;animation-delay:${Math.random()*1.5}s`;
+    e.onanimationend=()=>e.remove();document.body.append(e);
+  }
+}
+function unlock(){
+  if($("pw").value===PASSWORD){$("music").play().catch(()=>{});rain(40);show("flower")}
+  else{$("err").textContent="Ihh salah, coba lagi sayang 😝";$("box").classList.remove("shake");void $("box").offsetWidth;$("box").classList.add("shake");$("pw").value=""}
+}
+$("pw").onkeydown=e=>{if(e.key==="Enter")unlock()};
+
+function head(name,c){
+  const ring=(n,rx,ry,d,col)=>Array.from({length:n},(_,i)=>`<ellipse cx="50" cy="${50-d}" rx="${rx}" ry="${ry}" fill="${col}" stroke="#8f265055" transform="rotate(${i*360/n} 50 50)"/>`).join("");
+  const dot=(r,col)=>`<circle cx="50" cy="50" r="${r}" fill="${col}"/>`;
+  if(name==="Mawar")return ring(6,17,19,16,c)+dot(21,c)+`<path d="M38 50q12-18 24 0q-10 16-18 2q6-10 12 0" fill="none" stroke="#fff" stroke-width="3"/>`;
+  if(name==="Anyelir")return ring(14,8,14,22,c)+ring(9,8,12,12,"#ff9fc0")+dot(8,c);
+  if(name==="Tulip")return `<path d="M24 22L38 38L50 14L62 38L76 22Q84 76 50 78Q16 76 24 22" fill="${c}"/>`;
+  if(name==="Matahari")return ring(14,7,19,24,c)+dot(17,"#7a4a21");
+  if(name==="Lavender")return [0,1,2,3,4,5,6,7,8].map(i=>`<circle cx="${i==0?50:i%2?43:57}" cy="${14+i*8}" r="9" fill="${c}"/>`).join("");
+  if(name==="Daisy")return ring(12,6,18,22,c)+dot(12,"#ffc02e");
+  return ring(5,15,20,19,c)+dot(8,"#e8548a");
+}
+const ANGLES=[0,-22,22,-40,40,-11,11];
+const chosen=new Map(); // nama bunga -> tangkai di buket
+let current;
+function arrange(){
+  [...chosen.values()].forEach((el,i)=>el.style.setProperty("--r",ANGLES[i]+"deg"));
+  $("tie").disabled=chosen.size<3;
+  $("msg").textContent=chosen.size?`${chosen.size} tangkai di buket 💐`+(chosen.size<3?" (minimal 3 yaa)":""):"Buketnya masih kosong, ayo isi 🥺";
+}
+function closePop(){$("pop").style.display="none"}
+FLOWERS.forEach(([name,c,text])=>{
+  const b=document.createElement("button");
+  const plant=`<svg viewBox="0 0 100 160"><path d="M50 60V160" stroke="#4f8a5b" stroke-width="6"/><path d="M50 128q34-6 28-34q-28 4-28 34M50 140q-32-4-28-30q28 2 28 30" fill="#6fa57a"/>${head(name,c)}</svg>`;
+  b.innerHTML=plant+`<span class="pot"></span><b>${name}</b>`;
+  const open=()=>{
+    if($("bouquet").classList.contains("tied"))return;
+    const used=chosen.has(name);
+    current={name,c,b};
+    $("popName").textContent=name;
+    $("popArt").innerHTML=`<svg viewBox="0 0 100 100" width="110" height="110">${head(name,c)}</svg>`;
+    $("popText").textContent=text;
+    $("yes").textContent=used?"Tetap pakai 💗":"Pakai bunga ini 💗";
+    $("no").textContent=used?"Lepas dari buket":"Gak jadi";
+    $("pop").style.display="grid";
+    $("yes").focus();
+  };
+  let start, ghost, dragged=false;
+  const end=()=>{b.classList.remove("pulling");ghost?.remove();ghost=start=null;$("bouquet").classList.remove("over")};
+  const over=e=>e.clientY<$("picks").getBoundingClientRect().top; // lepas di mana aja di atas pot
+  b.onpointerdown=e=>{start=[e.clientX,e.clientY];dragged=false;b.setPointerCapture(e.pointerId)};
+  b.onpointermove=e=>{
+    if(!start)return;
+    if(!ghost){
+      if(Math.hypot(e.clientX-start[0],e.clientY-start[1])<8)return;
+      dragged=true;ghost=document.createElement("div");ghost.className="ghost";
+      ghost.innerHTML=b.querySelector("svg").outerHTML;document.body.append(ghost);if(!chosen.has(name))b.classList.add("pulling");
+    }
+    ghost.style.left=e.clientX+"px";ghost.style.top=e.clientY+"px";
+    $("bouquet").classList.toggle("over",over(e));
+  };
+  b.onpointerup=e=>{const drop=ghost&&over(e);end();if(drop)open()};
+  b.onpointercancel=end;
+  b.onclick=()=>{if(!dragged&&chosen.has(name))open();dragged=false};
+  $("picks").append(b);
+});
+$("yes").onclick=()=>{
+  const {name,c,b}=current;
+  closePop();
+  if(chosen.has(name))return;
+  const s=document.createElement("div");s.className="stem";
+  s.innerHTML=`<svg viewBox="0 0 100 260" width="100" height="260"><path d="M50 60V260" stroke="#6fa57a" stroke-width="5"/><path d="M50 160q35-8 30-40q-30 6-30 40" fill="#6fa57a"/>${head(name,c)}</svg>`;
+  $("bouquet").append(s);chosen.set(name,s);b.classList.add("used");arrange();rain(6);
+};
+$("no").onclick=()=>{
+  const {name,b}=current;
+  closePop();
+  if(!chosen.has(name))return;
+  chosen.get(name).remove();chosen.delete(name);b.classList.remove("used");arrange();
+};
+function tie(){
+  if($("bouquet").classList.contains("tied"))return show("love");
+  $("bouquet").classList.add("tied");$("picks").style.display="none";rain(50);
+  $("msg").textContent="Yeay, buket cantik buat cewek paling cantik 💐";
+  $("tie").textContent="Baca surat dari aku 💌";
+}
+
+// Toko bunga: rak kayu berisi vas
+const COL=["#e63964","#ff7fab","#f6b3c8","#fff3f5","#b86bd6","#ffc9a8"];
+document.querySelectorAll(".shelf").forEach((shelf,r)=>{
+  shelf.innerHTML=[0,1,2,3].map(v=>{
+    const blooms=[[2,18,-14],[34,0,0],[64,16,14]].map(([x,y,t],i)=>{
+      const n=["Mawar","Anyelir","Sakura","Daisy"][(v+i+r)%4];
+      return `<g transform="translate(${x} ${y}) rotate(${t} 25 25) scale(.5)">${head(n,COL[(v*2+i+r)%6])}</g>`;
+    }).join("");
+    return `<div class="vase"><svg viewBox="0 0 120 80"><path d="M60 80L28 38M60 80V22M60 80L90 36" stroke="#5d8765" stroke-width="3"/>${blooms}</svg><i></i></div>`;
+  }).join("");
+});
+addEventListener("pointermove",e=>{
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+  document.querySelectorAll(".shelf").forEach((r,i)=>r.style.transform=`translateX(${-x*(i+1)*10}px)`);
+  $("bouquet").style.transform=`perspective(800px) rotateY(${x*18}deg) rotateX(${-y*10}deg)`;
+});
+
+// Galeri: otomatis cari foto/1.jpg (atau .jpeg / .png)
+CAPTIONS.forEach((cap,i)=>{
+  const card=document.createElement("div");card.className="pola";
+  card.innerHTML=`<div class="ph"><img alt="${cap}"></div><div class="hand">${cap}</div>`;
+  const img=card.querySelector("img"), ext=["jpg","jpeg","png","JPG"];
+  let k=0;
+  const load=()=>img.src=`foto/${i+1}.${ext[k]}`;
+  img.onerror=()=>{if(++k<ext.length)load();else img.parentNode.textContent=`Taruh foto ${i+1} di sini 🌷`};
+  card.onclick=()=>{
+    if(!img.isConnected)return;
+    const z=$("zoom");
+    z.querySelector("img").src=img.src;
+    z.querySelector("b").textContent=cap;
+    z.querySelector("p").textContent="Foto ini tentang: "+(STORIES[i]||"");
+    z.style.display="grid";
+  };
+  load();$("grid").append(card);
+});
+</script>
+</body>
+</html>
