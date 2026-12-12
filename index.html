@@ -50,7 +50,6 @@ input{font:700 1.8rem Quicksand;width:180px;text-align:center;letter-spacing:8px
 #zoom img{max-width:100%;max-height:90vh;border:10px solid #fff}
 .fall{position:fixed;top:-40px;pointer-events:none;z-index:10;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}.fall{display:none}}
 #pop{position:fixed;inset:0;background:#4a0f28aa;display:none;place-items:center;z-index:15;padding:20px;overflow:auto}
 #pop .card{width:100%;max-width:340px;margin:0;animation:in .3s ease}
 #popText{font-size:1.8rem}
@@ -285,7 +284,6 @@ document.querySelectorAll(".shelf").forEach((shelf,r)=>{
   }).join("");
 });
 addEventListener("pointermove",e=>{
-  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
   const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
   document.querySelectorAll(".shelf").forEach((r,i)=>r.style.transform=`translateX(${-x*(i+1)*10}px)`);
   $("bouquet").style.transform=`perspective(800px) rotateY(${x*18}deg) rotateX(${-y*10}deg)`;
